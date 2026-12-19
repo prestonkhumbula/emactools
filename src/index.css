@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --color-emac-navy-950: #0B1019;
+  --color-emac-navy-900: #111926;
+  --color-emac-navy-800: #1B2638;
+  --color-emac-navy-border: #28364D;
+  --color-emac-orange-500: #F38121;
+  --color-emac-orange-600: #D96B0F;
+  --color-emac-orange-700: #C85A08;
+  --color-emac-orange-tint: #FFF4EB;
+  --color-emac-canvas: #F8FAFC;
+  --color-emac-surface: #FFFFFF;
+  --color-emac-border: #E2E8F0;
+  --color-emac-border-strong: #CBD5E1;
+  --color-emac-text-secondary: #475569;
+  --color-emac-text-muted: #64748B;
+
+  --color-dept-plumbing: #0284C7;
+  --color-dept-plumbing-tint: #E0F2FE;
+  --color-dept-electrical: #F38121;
+  --color-dept-electrical-text: #C85A08;
+  --color-dept-electrical-tint: #FFF4EB;
+  --color-dept-building: #334155;
+  --color-dept-building-tint: #F1F5F9;
+  --color-dept-safety: #15803D;
+  --color-dept-safety-tint: #DCFCE7;
+
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --emac-navy-950: #0B1019;
+  --emac-navy-900: #111926;
+  --emac-navy-800: #1B2638;
+  --emac-navy-border: #28364D;
+  --emac-orange-500: #F38121;
+  --emac-orange-600: #D96B0F;
+  --emac-orange-700: #C85A08;
+  --emac-orange-tint: #FFF4EB;
+  --emac-bg-canvas: #F8FAFC;
+  --emac-bg-surface: #FFFFFF;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--emac-bg-canvas);
+    color: var(--emac-navy-900);
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.blueprint-grid-subtle {
+  background-image:
+    linear-gradient(to right, rgba(17, 25, 38, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 25, 38, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@keyframes emac-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.emac-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: emac-marquee 34s linear infinite;
+  will-change: transform;
+}
+
+.emac-marquee-wrap:hover .emac-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emac-marquee-track {
+    animation: none;
+  }
+}
+
+@keyframes emac-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.emac-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.emac-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.14),
+    transparent
+  );
+  animation: emac-shimmer 1.6s infinite;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111926 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+}
+
+.print-only {
+  display: none;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Emac Tools (Pvt) Ltd",
+  "description": "Industrial hardware and trade supplier in Paulington, Mutare, Zimbabwe. Plumbing, electrical, building materials, and certified PPE safety equipment.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
